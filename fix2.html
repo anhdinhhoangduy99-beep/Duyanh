@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #ddd;
+      margin: 0;
+      padding: 0;
+    }
+    .login-box, .menu-box {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #1b1b1b;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+    h2 { text-align: center; margin-bottom: 20px; color: #7dff7d; }
+    input[type=text], input[type=password] {
+      width: 100%; 
+      padding: 15px; 
+      margin: 10px 0;
+      border: none; 
+      border-radius: 8px; 
+      background: #2b2b2b; 
+      color: #fff;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+    input[type=text]:focus, input[type=password]:focus {
+      outline: none;
+      background: #333;
+      box-shadow: 0 0 10px rgba(125, 255, 125, 0.3);
+    }
+
+```
+/* Cải thiện các nút - to hơn và mượt hơn */
+button {
+  padding: 15px 25px;
+  margin: 8px 6px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #333, #444);
+  color: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  min-width: 120px;
+}
+button:hover { 
+  background: linear-gradient(135deg, #555, #666);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+button:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* Nút login đặc biệt */
+.login-box button {
+  width: 100%;
+  background: linear-gradient(135deg, #7dff7d, #5cd65c);
+  color: #000;
+  padding: 18px;
+  font-size: 18px;
+  font-weight: bold;
+}
+.login-box button:hover {
+  background: linear-gradient(135deg, #90ff90, #70e070);
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #333;
+  margin-bottom: 15px;
+}
+.tabs button {
+  flex: 1;
+  background: linear-gradient(135deg, #222, #333);
+  margin: 0 2px;
+  padding: 12px 20px;
+  font-size: 15px;
+  border-radius: 8px 8px 0 0;
+}
+.tabs button.active {
+  background: linear-gradient(135deg, #444, #555);
+  color: #7dff7d;
+  box-shadow: 0 2px 10px rgba(125, 255, 125, 0.3);
+}
+
+.tab-content { display: none; padding: 15px; }
+.tab-content.active { display: block; }
+.section { margin-bottom: 20px; }
+.section h3 { 
+  margin: 12px 0; 
+  color: #7dff7d; 
+  font-size: 18px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 8px;
+}
+
+label { 
+  display: block; 
+  margin: 10px 0; 
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+label:hover {
+  color: #7dff7d;
+}
+
+/* Cải thiện checkbox */
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-right: 15px;
+  accent-color: #7dff7d;
+  transform: scale(1.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+input[type="checkbox"]:hover {
+  transform: scale(1.5);
+  filter: drop-shadow(0 0 5px rgba(125, 255, 125, 0.6));
+}
+
+select, input[type=range] {
+  margin-top: 10px; 
+  padding: 14px 16px; 
+  border-radius: 10px; 
+  border: 2px solid #444;
+  background: linear-gradient(135deg, #2b2b2b, #333); 
+  color: #fff;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+select:focus, input[type=range]:focus {
+  outline: none;
+  background: linear-gradient(135deg, #333, #3a3a3a);
+  box-shadow: 0 0 15px rgba(125, 255, 125, 0.5), 0 4px 10px rgba(0,0,0,0.4);
+  transform: scale(1.05);
+  border-color: #7dff7d;
+}
+select:hover {
+  background: linear-gradient(135deg, #333, #3a3a3a);
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  border-color: #666;
+}
+
+/* Các nút chức năng đặc biệt */
+.section button {
+  background: linear-gradient(135deg, #4a4a4a, #5a5a5a);
+  margin: 5px 8px 5px 0;
+}
+.section button:hover {
+  background: linear-gradient(135deg, #6a6a6a, #7a7a7a);
+}
+
+/* Nút nguy hiểm (Risk) */
+.section button:nth-of-type(2) {
+  background: linear-gradient(135deg, #ff4444, #cc3333);
+}
+.section button:nth-of-type(2):hover {
+  background: linear-gradient(135deg, #ff6666, #ee4444);
+}
+
+/* Nút Logout */
+button[onclick="logout()"] {
+  background: linear-gradient(135deg, #ff4444, #cc3333);
+  width: 100%;
+}
+button[onclick="logout()"]:hover {
+  background: linear-gradient(135deg, #ff6666, #ee4444);
+}
+
+.status { 
+  margin-top: 20px; 
+  font-size: 15px; 
+  color: #aaa; 
+  text-align: center;
+}
+
+/* Animation cho range slider */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(90deg, #2a2a2a, #444);
+  outline: none;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+  border: 1px solid #555;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #7dff7d, #5cd65c);
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.4s ease;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4), 0 0 0 3px rgba(125, 255, 125, 0.2);
+  border: 3px solid #fff;
+}
+input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 20px rgba(125, 255, 125, 0.8), 0 6px 15px rgba(0,0,0,0.5), 0 0 0 4px rgba(125, 255, 125, 0.4);
+  background: linear-gradient(135deg, #90ff90, #70e070);
+}
+input[type=range]::-webkit-slider-thumb:active {
+  transform: scale(1.2);
+  box-shadow: 0 0 25px rgba(125, 255, 125, 1), 0 3px 10px rgba(0,0,0,0.6);
+}
+input[type=range]::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, #7dff7d, #5cd65c);
+  cursor: pointer;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+}
+input[type=range]::-moz-range-track {
+  height: 12px;
+  background: linear-gradient(90deg, #2a2a2a, #444);
+  border-radius: 8px;
+  border: 1px solid #555;
+}
+```
+
+  </style>
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+  <h2>Login</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">LOGIN</button>
+  <p id="loginMsg" style="color:red; text-align:center; margin-top:15px;"></p>
+</div>
+
+<div class="menu-box" id="menuBox" style="display:none;">
+  <h2>Press INSERT to toggle menu</h2>
+
+  <div class="tabs">
+    <button class="tablink active" onclick="openTab(event, 'Aim')">Aim</button>
+    <button class="tablink" onclick="openTab(event, 'ESP')">ESP</button>
+    <button class="tablink" onclick="openTab(event, 'Item')">Item</button>
+    <button class="tablink" onclick="openTab(event, 'Information')">Information</button>
+  </div>
+
+  <div id="Aim" class="tab-content active">
+    <div class="section">
+      <button>Get FF</button>
+      <button>Patch AntiCheat</button>
+    </div>
+    <div class="section">
+      <h3>Aimbot Settings</h3>
+      <label><input type="checkbox"> Aimbot</label>
+      <label><input type="checkbox"> Aimlock Enable (Risk)</label>
+      <label><input type="checkbox"> Super Man (Risk)</label>
+    </div>
+    <div class="section">
+      <h3>MouseAimbot Settings (Sniper)</h3>
+      <label><input type="checkbox"> MouseAimbot Enable</label>
+      <label>Button Fire:
+        <select>
+          <option>Left Click</option>
+          <option>Right Click</option>
+        </select>
+      </label>
+    </div>
+    <div class="section">
+      <h3>Teleport & Pull Options</h3>
+      <label>Freeze:
+        <select>
+          <option>Off</option>
+          <option>On</option>
+        </select>
+      </label>
+      <label style="display: flex; align-items: center; margin: 15px 0;">
+        Range: 
+        <input type="range" min="0" max="20" value="12" style="width: 60%; margin: 0 15px;"> 
+        <span style="font-weight: bold; color: #7dff7d; font-size: 16px; min-width: 40px;">12 m</span>
+      </label>
+      <div style="margin-top: 15px;">
+        <button>Teleport</button>
+        <button>Pull Player</button>
+        <button>FakeLag</button>
+      </div>
+    </div>
+    <div class="section">
+      <h3>Recording Options</h3>
+      <label><input type="checkbox"> Stream Mode</label>
+      <label><input type="checkbox"> Hide Text</label>
+    </div>
+  </div>
+
+  <div id="ESP" class="tab-content">
+    <div class="section">
+      <h3>ESP Options</h3>
+      <label><input type="checkbox"> Show Players</label>
+      <label><input type="checkbox"> Show Items</label>
+      <label><input type="checkbox"> Show Distance</label>
+      <label><input type="checkbox"> Show Health</label>
+    </div>
+  </div>
+
+  <div id="Item" class="tab-content">
+    <div class="section">
+      <h3>Item Settings</h3>
+      <label><input type="checkbox"> Auto Pickup</label>
+      <label><input type="checkbox"> Highlight Rare</label>
+      <label><input type="checkbox"> Show Item Names</label>
+      <label><input type="checkbox"> Filter Junk Items</label>
+    </div>
+  </div>
+
+  <div id="Information" class="tab-content">
+    <div class="section">
+      <h3>Information</h3>
+      <div class="status">
+        <p>Logged in as <span id="userStatus" style="color: #7dff7d; font-weight: bold;"></span></p>
+        <p>Status: <span style="color: #7dff7d;">Active</span></p>
+        <p>Version: 1.0.0</p>
+      </div>
+      <button onclick="logout()">LOGOUT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const users = {
+    "ttoan2007x": "duyanh",
+    "duyanhios": "ttoan"
+  };
+
+  function login() {
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+    if (users[u] && users[u] === p) {
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("menuBox").style.display = "block";
+      document.getElementById("userStatus").innerText = u;
+    } else {
+      document.getElementById("loginMsg").innerText = "Sai username hoặc password!";
+    }
+  }
+
+  function logout() {
+    document.getElementById("menuBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("username").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("loginMsg").innerText = "";
+  }
+
+  function openTab(evt, tabName) {
+    const contents = document.querySelectorAll(".tab-content");
+    contents.forEach(c => c.classList.remove("active"));
+    document.getElementById(tabName).classList.add("active");
+
+    const tabs = document.querySelectorAll(".tablink");
+    tabs.forEach(t => t.classList.remove("active"));
+    evt.currentTarget.classList.add("active");
+  }
+
+  // Update range slider display
+  document.addEventListener('DOMContentLoaded', function() {
+    const rangeInput = document.querySelector('input[type="range"]');
+    const rangeDisplay = rangeInput.nextElementSibling;
+    
+    rangeInput.addEventListener('input', function() {
+      rangeDisplay.textContent = this.value + ' m';
+    });
+  });
+</script>
+
+</body>
+</html>
